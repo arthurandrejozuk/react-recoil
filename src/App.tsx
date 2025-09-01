@@ -25,6 +25,8 @@ function App() {
     setFiltro(data)
   }
 
+  // Para que seja possível utilizar o estados do recoil em todos componentes, é preciso colocar seu provider, igual o contextAPI, em uma camada superior 
+
   return (
     <RecoilRoot>
       <div className={style.App}>

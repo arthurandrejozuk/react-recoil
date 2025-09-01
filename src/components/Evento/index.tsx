@@ -7,10 +7,12 @@ import { listaDeEventosState } from '../../state/atom';
 
 const Evento: React.FC<{ evento: IEvento }> = ({ evento }) => {
 
+  // para modificar o estados de eventos no recoil, utilizamos useSetRecoilState;
   const setListaDeEventos = useSetRecoilState<IEvento[]>(listaDeEventosState);
 
   //Criando a função de excluir no proprio componente de evento
   const excluirEvento = () => {
+    // retorna toda lista, com excessão do id de evento clicado
     setListaDeEventos(listaAntiga => listaAntiga.filter(evt => evt.id !== evento.id))
   }
 

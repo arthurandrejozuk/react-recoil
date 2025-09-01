@@ -5,15 +5,18 @@ import { listaDeEventosState } from '../../../state/atom';
 
 const EventoCheckbox: React.FC<{ evento: IEvento }> = ({ evento }) => {
   
-const setListaDeEventos = useSetRecoilState(listaDeEventosState)
+const setListaDeEventos = useSetRecoilState(listaDeEventosState);
 
+// Ao clicar, altera o status de completo para true ou false
 const alterarStatusEvento = () => {
     // Para não alterar a prop, criamos um eventoAlterado que recebe a prop
     const eventoAlterado = {
       ...evento
     }
+
     eventoAlterado.completo = !eventoAlterado.completo;
 
+    // e insere o evento alterado na lista de eventos do recoil
     setListaDeEventos((listaDeEventos: IEvento[]) => {
       const indice = listaDeEventos.findIndex((evt: IEvento) => evt.id === evento.id)
       return [...listaDeEventos.slice(0, indice), eventoAlterado, ...listaDeEventos.slice(indice + 1)]

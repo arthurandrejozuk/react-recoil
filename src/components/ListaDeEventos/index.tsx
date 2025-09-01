@@ -10,16 +10,17 @@ const ListaDeEventos: React.FC<{
 
   aoFiltroAplicado: (data: Date | null) => void }> = ({ aoFiltroAplicado }) => {
 
+    // Apenas buscamos o lista de eventos com useRecoilValue;
     const eventos = useRecoilValue(listaDeEventosState);
 
   return (<section>
     <Filtro aoFiltroAplicado={aoFiltroAplicado} />
     <div className={style.Scroll}>
       {eventos.map((evento: IEvento) => (
-        <Evento  evento={evento} key={evento.id} />
+        <Evento evento={evento} key={evento.id} />
       ))}
     </div>
   </section>)
 }
 
-export default ListaDeEventos
+export default ListaDeEventos;

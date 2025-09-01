@@ -1,6 +1,8 @@
 import { atom } from "recoil";
 import { IEvento } from "../interfaces/IEvento";
 
+// Iniciamos um atom de eventos, e utilizaremos está lista com outras funções do recoil para modifica-la
+
 export const listaDeEventosState = atom<IEvento[]>({
   key: "listaDeEventosState",
   default: [
