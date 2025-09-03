@@ -2,19 +2,18 @@ import React from 'react';
 import { IEvento } from '../../interfaces/IEvento'
 import style from './Evento.module.scss';
 import EventoCheckbox from './EventoCheckbox';
-import { useSetRecoilState } from 'recoil';
-import { listaDeEventosState } from '../../state/atom';
+import useDeletarEvento from '../../state/hooks/useDeletarEvento';
 
 const Evento: React.FC<{ evento: IEvento }> = ({ evento }) => {
 
-  // para modificar o estados de eventos no recoil, utilizamos useSetRecoilState;
-  const setListaDeEventos = useSetRecoilState<IEvento[]>(listaDeEventosState);
 
   //Criando a função de excluir no proprio componente de evento
   const excluirEvento = () => {
-    // retorna toda lista, com excessão do id de evento clicado
-    setListaDeEventos(listaAntiga => listaAntiga.filter(evt => evt.id !== evento.id))
+    // Chama a função para deletar evento, desacoplando o recoil do componente react
+    deletarEvento(evento);
   }
+
+  const deletarEvento = useDeletarEvento()
 
   const estilos = [
     style.Evento
@@ -24,14 +23,15 @@ const Evento: React.FC<{ evento: IEvento }> = ({ evento }) => {
     estilos.push(style.completo)
   }
 
-  return (<div className={estilos.join(' ')}>
-
+  return (
+  <div className={estilos.join(' ')}>
     <EventoCheckbox evento={evento}/>
     <div className="cards-info">
       <h3 className={style.descricao}>{evento.descricao} - {evento.inicio.toLocaleDateString()}</h3>
     </div>
     <i className="far fa-times-circle fa-2x" onClick={excluirEvento}></i>
-  </div>)
+  </div>
+  )
 }
 
 export default Evento

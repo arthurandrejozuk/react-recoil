@@ -3,8 +3,8 @@ import style from './Calendario.module.scss';
 import ptBR from './localizacao/ptBR.json'
 import Kalend, { CalendarEvent, CalendarView, OnEventDragFinish } from 'kalend'
 import 'kalend/dist/styles/index.css';
-import { useRecoilValue, useSetRecoilState } from 'recoil';
-import { listaDeEventosState } from '../../state/atom';
+import useAtualizarEvento from '../../state/hooks/useAtualizarEvento';
+import useListaDeEventos from '../../state/hooks/useListaDeEventos';
 
 interface IKalendEvento {
   id?: number
@@ -17,11 +17,11 @@ interface IKalendEvento {
 
 const Calendario = () => {
   
-  const eventos = useRecoilValue(listaDeEventosState);
+  const todosOsEventos = useListaDeEventos();
   const eventosKalend = new Map<string, IKalendEvento[]>();
-  const setListaDeEventos = useSetRecoilState(listaDeEventosState);
+  const atualizarEvento = useAtualizarEvento();
 
-  eventos.forEach(evento => {
+  todosOsEventos.forEach(evento => {
     const chave = evento.inicio.toISOString().slice(0, 10) 
     if (!eventosKalend.has(chave)) {
       eventosKalend.set(chave, [])
@@ -43,7 +43,7 @@ const Calendario = () => {
     
     ) => {
       // Pega o evento com mesma descrição 
-      const evento = eventos.find(evento => evento.descricao === kalendEventoAlterado.summary)
+      const evento = todosOsEventos.find(evento => evento.descricao === kalendEventoAlterado.summary)
       // caso exista insere no evento atualizado todos as informações
       if(evento) {
         // precisamos inserir as informações em uma variavel, pois não podemos mudar a data diretamento da const evento, por ser um estado do recoil
@@ -55,10 +55,7 @@ const Calendario = () => {
         eventoAtualizado.inicio = new Date(kalendEventoAlterado.startAt);
         eventoAtualizado.fim = new Date(kalendEventoAlterado.endAt);
         // e mudamos o estado de evento no recoil
-        setListaDeEventos(listaAntiga => {
-          const indice = listaAntiga.findIndex(evt => evt.id === eventoAtualizado.id)
-          return [...listaAntiga.slice(0, indice), eventoAtualizado, ...listaAntiga.slice(indice + 1)]
-        })
+        atualizarEvento(eventoAtualizado);
       }
     };
 

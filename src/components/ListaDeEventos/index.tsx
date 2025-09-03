@@ -5,18 +5,17 @@ import style from './ListaDeEventos.module.scss';
 import { useRecoilValue } from 'recoil';
 import { listaDeEventosState } from '../../state/atom';
 import { IEvento } from '../../interfaces/IEvento';
-
-const ListaDeEventos: React.FC<{ 
-
-  aoFiltroAplicado: (data: Date | null) => void }> = ({ aoFiltroAplicado }) => {
+import useListaDeEventos from '../../state/hooks/useListaDeEventos';
+const ListaDeEventos: React.FC = () => {
 
     // Apenas buscamos o lista de eventos com useRecoilValue;
-    const eventos = useRecoilValue(listaDeEventosState);
+    const eventosFiltrado = useListaDeEventos()
+   
 
   return (<section>
-    <Filtro aoFiltroAplicado={aoFiltroAplicado} />
+    <Filtro  />
     <div className={style.Scroll}>
-      {eventos.map((evento: IEvento) => (
+      {eventosFiltrado.map((evento: IEvento) => (
         <Evento evento={evento} key={evento.id} />
       ))}
     </div>
